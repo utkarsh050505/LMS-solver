@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "generatedAt": "2026-11-22T12:45:55.510Z",
-    "totalProblems": 90,
-    "acceptedCount": 90,
+    "generatedAt": "2026-12-11T10:21:12.758Z",
+    "totalProblems": 103,
+    "acceptedCount": 103,
     "successRate": "100.0%"
   },
   "solutions": [
@@ -995,6 +995,149 @@
       "code": "import sys\n\ndef count_upto(N, k):\n    digits = list(map(int, str(N)))\n    dp_tight = [0] * k\n    dp_free = [0] * k\n    dp_tight[0] = 1  # empty prefix\n    for limit in digits:\n        new_tight = [0] * k\n        new_free = [0] * k\n        # transitions from tight states\n        if any(dp_tight):\n            for rem, cnt in enumerate(dp_tight):\n                if cnt == 0:\n                    continue\n                for d in range(limit + 1):\n                    nr = (rem + d) % k\n                    if d == limit:\n                        new_tight[nr] += cnt\n                    else:\n                        new_free[nr] += cnt\n        # transitions from free states\n        if any(dp_free):\n            for rem, cnt in enumerate(dp_free):\n                if cnt == 0:\n                    continue\n                for d in range(10):\n                    nr = (rem + d) % k\n                    new_free[nr] += cnt\n        dp_tight, dp_free = new_tight, new_free\n    return dp_tight[0] + dp_free[0]\n\ndef solve():\n    data = sys.stdin.buffer.read().split()\n    if not data:\n        return\n    q = int(data[0])\n    out_lines = []\n    idx = 1\n    for _ in range(q):\n        N = int(data[idx]); k = int(data[idx + 1]); idx += 2\n        total = count_upto(N, k) - 1  # exclude 0\n        out_lines.append(str(total))\n    sys.stdout.write(\"\\n\".join(out_lines))\n\nif __name__ == \"__main__\":\n    solve()",
       "solutionFile": "solutions/89-solution.py",
       "timestamp": "2026-11-22T12:45:55.510Z"
+    },
+    {
+      "id": 91,
+      "index": 90,
+      "name": "Print All Permutations of a String",
+      "href": "/problems/amazon-print-all-permutations-of-a-string-comb-0416?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+      "verdict": "Accepted",
+      "language": "python",
+      "code": "import sys\n\ndef solve():\n    s = sys.stdin.read().strip()\n    if not s:\n        return\n    chars = sorted(s)\n    n = len(chars)\n    used = [False] * n\n    res = []\n    cur = []\n\n    def backtrack():\n        if len(cur) == n:\n            res.append(''.join(cur))\n            return\n        for i in range(n):\n            if used[i]:\n                continue\n            if i > 0 and chars[i] == chars[i-1] and not used[i-1]:\n                continue\n            used[i] = True\n            cur.append(chars[i])\n            backtrack()\n            cur.pop()\n            used[i] = False\n\n    backtrack()\n    sys.stdout.write(' '.join(res))\n\nif __name__ == \"__main__\":\n    solve()",
+      "solutionFile": "solutions/90-solution.py",
+      "timestamp": "2026-12-11T10:17:11.864Z"
+    },
+    {
+      "id": 92,
+      "index": 91,
+      "name": "Smallest Sum That Cannot Be Formed",
+      "href": "/problems/salesforce-smallest-positive-not-representable-by-subset-sum-comb-0766?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+      "verdict": "Accepted",
+      "language": "python",
+      "code": "import sys\n\ndef main():\n    data = sys.stdin.buffer.read().split()\n    if not data:\n        return\n    n = int(data[0])\n    a = list(map(int, data[1:1 + n]))\n    a.sort()\n    reach = 0\n    for v in a:\n        if v > reach + 1:\n            break\n        reach += v\n    print(reach + 1)\n\nif __name__ == \"__main__\":\n    main()",
+      "solutionFile": "solutions/91-solution.py",
+      "timestamp": "2026-12-11T10:17:30.737Z"
+    },
+    {
+      "id": 93,
+      "index": 92,
+      "name": "Maximum Bipartite Matching",
+      "href": "/problems/maximum-bipartite-matching?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+      "verdict": "Accepted",
+      "language": "python",
+      "code": "import sys\nfrom collections import deque\n\ndef solve():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    if not data:\n        return\n    it = iter(data)\n    n = next(it); m = next(it); e = next(it)\n    adj = [[] for _ in range(n)]\n    for _ in range(e):\n        u = next(it); v = next(it)\n        adj[u].append(v)\n\n    INF = n + m + 5\n    pair_u = [-1] * n\n    pair_v = [-1] * m\n    dist = [0] * n\n\n    def bfs():\n        q = deque()\n        for u in range(n):\n            if pair_u[u] == -1:\n                dist[u] = 0\n                q.append(u)\n            else:\n                dist[u] = INF\n        found = False\n        while q:\n            u = q.popleft()\n            for v in adj[u]:\n                pu = pair_v[v]\n                if pu != -1 and dist[pu] == INF:\n                    dist[pu] = dist[u] + 1\n                    q.append(pu)\n                elif pu == -1:\n                    found = True\n        return found\n\n    sys.setrecursionlimit(1000000)\n    def dfs(u):\n        for v in adj[u]:\n            pu = pair_v[v]\n            if pu == -1 or (dist[pu] == dist[u] + 1 and dfs(pu)):\n                pair_u[u] = v\n                pair_v[v] = u\n                return True\n        dist[u] = INF\n        return False\n\n    matching = 0\n    while bfs():\n        for u in range(n):\n            if pair_u[u] == -1 and dfs(u):\n                matching += 1\n    sys.stdout.write(str(matching))\n\nif __name__ == \"__main__\":\n    solve()",
+      "solutionFile": "solutions/92-solution.py",
+      "timestamp": "2026-12-11T10:17:50.074Z"
+    },
+    {
+      "id": 94,
+      "index": 93,
+      "name": "Signal Grid",
+      "href": "/problems/p26-a14-signal-grid?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+      "verdict": "Accepted",
+      "language": "python",
+      "code": "import sys\n\ndef solve():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    if not data:\n        return\n    r, c = data[0], data[1]\n    vals = data[2:]\n    mat = [vals[i*c:(i+1)*c] for i in range(r)]\n    best = -10**18\n    for top in range(r):\n        col_sums = [0] * c\n        for bottom in range(top, r):\n            row = mat[bottom]\n            for j in range(c):\n                col_sums[j] += row[j]\n            # Kadane's algorithm on col_sums\n            cur = col_sums[0]\n            max_here = cur\n            for v in col_sums[1:]:\n                cur = v if cur < 0 else cur + v\n                if cur > max_here:\n                    max_here = cur\n            if max_here > best:\n                best = max_here\n    sys.stdout.write(str(best))\n\nif __name__ == \"__main__\":\n    solve()",
+      "solutionFile": "solutions/93-solution.py",
+      "timestamp": "2026-12-11T10:18:09.776Z"
+    },
+    {
+      "id": 95,
+      "index": 94,
+      "name": "sll26-12-next-taller-peak-on-the-trail",
+      "href": "/problems/sll26-12-next-taller-peak-on-the-trail?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+      "verdict": "Accepted",
+      "language": "python",
+      "code": "import sys\n\ndef main():\n    data = sys.stdin.buffer.read().split()\n    if not data:\n        return\n    n = int(data[0])\n    head = int(data[1])\n    value = [0] * n\n    nxt = [0] * n\n    p = 2\n    for i in range(n):\n        value[i] = int(data[p])\n        nxt[i] = int(data[p + 1])\n        p += 2\n\n    order = []\n    cur = head\n    while cur != -1:\n        order.append(cur)\n        cur = nxt[cur]\n\n    ans = [0] * n\n    stack = []\n    for idx in order:\n        cur_val = value[idx]\n        while stack and cur_val > value[stack[-1]]:\n            prev = stack.pop()\n            ans[prev] = cur_val\n        stack.append(idx)\n\n    out = ' '.join(str(ans[idx]) for idx in order)\n    sys.stdout.write(out)\n\nif __name__ == \"__main__\":\n    main()",
+      "solutionFile": "solutions/94-solution.py",
+      "timestamp": "2026-12-11T10:18:29.778Z"
+    },
+    {
+      "id": 96,
+      "index": 95,
+      "name": "sll26-11-share-the-queue-among-k-counters",
+      "href": "/problems/sll26-11-share-the-queue-among-k-counters?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+      "verdict": "Accepted",
+      "language": "python",
+      "code": "import sys\n\ndef main():\n    data = sys.stdin.buffer.read().split()\n    if not data:\n        return\n    n = int(data[0]); head = int(data[1])\n    value = [0] * n\n    nxt = [0] * n\n    p = 2\n    for i in range(n):\n        value[i] = int(data[p]); nxt[i] = int(data[p + 1]); p += 2\n    k = int(data[p])\n\n    # traverse list to collect values in order\n    order = []\n    cur = head\n    while cur != -1:\n        order.append(value[cur])\n        cur = nxt[cur]\n\n    L = len(order)\n    base = L // k\n    extra = L % k\n\n    out_lines = []\n    idx = 0\n    for i in range(k):\n        size = base + (1 if i < extra else 0)\n        if size == 0:\n            out_lines.append(\"EMPTY\")\n        else:\n            part = order[idx:idx+size]\n            out_lines.append(' '.join(map(str, part)))\n            idx += size\n\n    sys.stdout.write('\\n'.join(out_lines))\n\nif __name__ == \"__main__\":\n    main()",
+      "solutionFile": "solutions/95-solution.py",
+      "timestamp": "2026-12-11T10:18:50.268Z"
+    },
+    {
+      "id": 97,
+      "index": 96,
+      "name": "sll26-15-flip-the-even-platoons",
+      "href": "/problems/sll26-15-flip-the-even-platoons?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+      "verdict": "Accepted",
+      "language": "python",
+      "code": "import sys\n\ndef main():\n    data = sys.stdin.buffer.read().split()\n    if not data:\n        return\n    n = int(data[0])\n    head = int(data[1])\n    value = [0] * n\n    nxt = [0] * n\n    p = 2\n    for _ in range(n):\n        v = int(data[p]); nx = int(data[p + 1])\n        value[_] = v\n        nxt[_] = nx\n        p += 2\n\n    # traverse the list to get current order of slots\n    order = []\n    cur = head\n    while cur != -1:\n        order.append(cur)\n        cur = nxt[cur]\n\n    result = []\n    i = 0\n    group_size = 1\n    total = len(order)\n    while i < total:\n        actual = group_size\n        if i + actual > total:\n            actual = total - i\n        segment = order[i:i+actual]\n        if actual % 2 == 0:\n            segment.reverse()\n        result.extend(segment)\n        i += actual\n        group_size += 1\n\n    out_slots = ' '.join(str(s) for s in result)\n    out_vals = ' '.join(str(value[s]) for s in result)\n    sys.stdout.write(out_slots + '\\n' + out_vals)\n\nif __name__ == \"__main__\":\n    main()",
+      "solutionFile": "solutions/96-solution.py",
+      "timestamp": "2026-12-11T10:19:14.336Z"
+    },
+    {
+      "id": 98,
+      "index": 97,
+      "name": "Course Schedule",
+      "href": "/problems/course-schedule?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+      "verdict": "Accepted",
+      "language": "python",
+      "code": "import sys\nfrom collections import deque\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    if not data:\n        return\n    it = iter(data)\n    numCourses = int(next(it))\n    numPrereqs = int(next(it))\n    adj = [[] for _ in range(numCourses)]\n    indeg = [0] * numCourses\n    for _ in range(numPrereqs):\n        a = int(next(it))\n        b = int(next(it))\n        adj[b].append(a)\n        indeg[a] += 1\n    q = deque([i for i in range(numCourses) if indeg[i] == 0])\n    visited = 0\n    while q:\n        node = q.popleft()\n        visited += 1\n        for nei in adj[node]:\n            indeg[nei] -= 1\n            if indeg[nei] == 0:\n                q.append(nei)\n    sys.stdout.write(\"true\" if visited == numCourses else \"false\")\n\nif __name__ == \"__main__\":\n    solve()",
+      "solutionFile": "solutions/97-solution.py",
+      "timestamp": "2026-12-11T10:19:33.602Z"
+    },
+    {
+      "id": 99,
+      "index": 98,
+      "name": "Exact Change",
+      "href": "/problems/p26-i15-exact-change?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+      "verdict": "Accepted",
+      "language": "python",
+      "code": "import sys\n\ndef main():\n    data = sys.stdin.buffer.read().split()\n    if not data:\n        return\n    n = int(data[0])\n    target = int(data[1])\n    coins = list(map(int, data[2:2 + n]))\n    INF = target + 1\n    dp = [INF] * (target + 1)\n    dp[0] = 0\n    for c in coins:\n        if c > target:\n            continue\n        for amt in range(c, target + 1):\n            prev = dp[amt - c] + 1\n            if prev < dp[amt]:\n                dp[amt] = prev\n    ans = dp[target]\n    if ans > target:\n        ans = -1\n    sys.stdout.write(str(ans))\n\nif __name__ == \"__main__\":\n    main()",
+      "solutionFile": "solutions/98-solution.py",
+      "timestamp": "2026-12-11T10:19:52.864Z"
+    },
+    {
+      "id": 100,
+      "index": 99,
+      "name": "Activity Selection",
+      "href": "/problems/activity-selection?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+      "verdict": "Accepted",
+      "language": "python",
+      "code": "import sys\n\ndef solve():\n    data = sys.stdin.buffer.read().split()\n    if not data:\n        return\n    it = iter(data)\n    n = int(next(it))\n    activities = []\n    for _ in range(n):\n        s = int(next(it))\n        f = int(next(it))\n        activities.append((f, s))\n    activities.sort()\n    count = 0\n    last_end = -1\n    for f, s in activities:\n        if s >= last_end:\n            count += 1\n            last_end = f\n    sys.stdout.write(str(count))\n\nif __name__ == \"__main__\":\n    solve()",
+      "solutionFile": "solutions/99-solution.py",
+      "timestamp": "2026-12-11T10:20:11.663Z"
+    },
+    {
+      "id": 101,
+      "index": 100,
+      "name": "Minimum Spanning Tree (Kruskal)",
+      "href": "/problems/minimum-spanning-tree-kruskal?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+      "verdict": "Accepted",
+      "language": "python",
+      "code": "import sys\n\ndef solve():\n    data = sys.stdin.buffer.read().split()\n    if not data:\n        return\n    it = iter(data)\n    n = int(next(it))\n    m = int(next(it))\n    edges = []\n    for _ in range(m):\n        u = int(next(it))\n        v = int(next(it))\n        w = int(next(it))\n        edges.append((w, u, v))\n    edges.sort()\n    parent = list(range(n))\n    size = [1] * n\n\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n\n    def union(a, b):\n        ra = find(a)\n        rb = find(b)\n        if ra == rb:\n            return False\n        if size[ra] < size[rb]:\n            ra, rb = rb, ra\n        parent[rb] = ra\n        size[ra] += size[rb]\n        return True\n\n    total = 0\n    cnt = 0\n    for w, u, v in edges:\n        if union(u, v):\n            total += w\n            cnt += 1\n            if cnt == n - 1:\n                break\n\n    if n == 1:\n        print(0)\n    elif cnt == n - 1:\n        print(total)\n    else:\n        print(\"IMPOSSIBLE\")\n\nif __name__ == \"__main__\":\n    solve()",
+      "solutionFile": "solutions/100-solution.py",
+      "timestamp": "2026-12-11T10:20:31.775Z"
+    },
+    {
+      "id": 102,
+      "index": 101,
+      "name": "Catalogue Reconciliation",
+      "href": "/problems/p26-a08-catalogue-reconciliation?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+      "verdict": "Accepted",
+      "language": "python",
+      "code": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    if len(data) < 2:\n        return\n    s, t = data[0], data[1]\n    n, m = len(s), len(t)\n    # Ensure t is the shorter for less memory if desired\n    # but we keep as is for simplicity\n    prev = list(range(m + 1))\n    cur = [0] * (m + 1)\n    for i in range(1, n + 1):\n        cur[0] = i\n        si = s[i - 1]\n        for j in range(1, m + 1):\n            if si == t[j - 1]:\n                cur[j] = prev[j - 1]\n            else:\n                cur[j] = 1 + min(prev[j - 1], prev[j], cur[j - 1])\n        prev, cur = cur, prev\n    sys.stdout.write(str(prev[m]))\n\nif __name__ == \"__main__\":\n    main()",
+      "solutionFile": "solutions/101-solution.py",
+      "timestamp": "2026-12-11T10:20:51.697Z"
+    },
+    {
+      "id": 103,
+      "index": 102,
+      "name": "Most Profitable Pipeline Route",
+      "href": "/problems/ds26-20-most-profitable-pipeline-route?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+      "verdict": "Accepted",
+      "language": "python",
+      "code": "import sys\n\ndef main():\n    data = sys.stdin.buffer.read().split()\n    if not data:\n        return\n    n = int(data[0])\n    root = int(data[1])\n    value = [0] * n\n    left = [ -1 ] * n\n    right = [ -1 ] * n\n    p = 2\n    for i in range(n):\n        value[i] = int(data[p]); left[i] = int(data[p + 1]); right[i] = int(data[p + 2]); p += 3\n\n    sys.setrecursionlimit(20000)\n    best = -10**9\n\n    def dfs(u):\n        nonlocal best\n        if u == -1:\n            return 0\n        l_gain = dfs(left[u])\n        r_gain = dfs(right[u])\n        l_use = l_gain if l_gain > 0 else 0\n        r_use = r_gain if r_gain > 0 else 0\n        candidate = value[u] + l_use + r_use\n        if candidate > best:\n            best = candidate\n        return value[u] + (l_use if l_use > r_use else r_use)\n\n    dfs(root)\n    print(best)\n\nif __name__ == \"__main__\":\n    main()",
+      "solutionFile": "solutions/102-solution.py",
+      "timestamp": "2026-12-11T10:21:12.758Z"
     }
   ]
 }

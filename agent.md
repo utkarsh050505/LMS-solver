@@ -11,7 +11,7 @@ Automate the end-to-end solving of competitive coding problems on BMSCE LMS:
 2. **Generate** a Python 3 solution using Groq's high-speed LLM (`openai/gpt-oss-120b` with fallbacks).
 3. **Inject** the solution cleanly into the Monaco code editor without triggering anti-cheat or auto-indentation bugs.
 4. **Submit** the solution, wait for test case evaluation, verify verdict (`Accepted`), and save screenshots + results.
-5. **Iterate** across all problems in `problems.json` (currently 90) until 100% of problems are solved.
+5. **Iterate** across all problems in `problems.json` (currently 103) until 100% of problems are solved.
 
 ---
 
@@ -113,7 +113,7 @@ If an LMS session expires mid-run, `solve.js` detects redirects to `/login`, cal
 - Problems are matched by **URL slug**, never by list position. The course list is newest-first, so new problems shift every index; `problem-store.js#syncToProblems()` re-indexes `solutions.json`, `results.json` and `solutions/<index>-solution.py` to the current `problems.json` order (it runs after every scrape and at the start of every `solve.js` / `runner.js` run). Solutions for problems that disappear from the page are kept under `archived` in `solutions.json` and restored if they reappear.
 
 ### 6. When New Problems Are Dropped
-1. `npm run solve:new` (= `node solve.js --all --scrape`: one login, scrape, then solve all). The scrape prints new problems with 🆕 and **merges** them into `problems.json`: the course page only shows some weeks at a time, so known problems that aren't visible are kept and new ones are appended (existing positions never shift). Use `node scrape-problems.js --replace` only if a problem was really removed from the course. Check the final count matches the course (currently 90) before solving.
+1. `npm run solve:new` (= `node solve.js --all --scrape`: one login, scrape, then solve all). The scrape prints new problems with 🆕 and **merges** them into `problems.json`: the course page only shows some weeks at a time, so known problems that aren't visible are kept and new ones are appended (existing positions never shift). Use `node scrape-problems.js --replace` only if a problem was really removed from the course. Check the final count matches the course (currently 103) before solving.
 2. New problems have no cached solution, so they go to Groq. If the judge rejects a solution, `solve.js` sends the code + verdict + judge output back to Groq and resubmits, up to `MAX_ATTEMPTS` submissions per problem (default 3, set in `.env`). A missing verdict (judge timeout) resubmits the same code instead.
 3. Verdict detection only counts verdict phrases that *newly* appear after clicking Submit, so a problem statement containing words like "accepted" cannot produce a false `Accepted`.
 4. Commit the updated `solutions.json` + `solutions/` so classmates' `runner.js` runs entirely from cache.
@@ -147,4 +147,4 @@ If you are continuing this task autonomously:
 4. **Never Give Up / No Matter What:**
    - If an unexpected network timeout occurs, restart the process: `npm run solve:all`.
    - The built-in skipping logic ensures zero wasted API calls on problems that are already `Accepted`.
-   - Continue until every problem in `problems.json` (currently 90) shows `"Accepted"` in `results.json`.
+   - Continue until every problem in `problems.json` (currently 103) shows `"Accepted"` in `results.json`.

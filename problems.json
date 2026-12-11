@@ -359,6 +359,58 @@
     {
       "name": "Lucky Serial Audit",
       "href": "/problems/p26-e09-lucky-serial-audit?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive"
+    },
+    {
+      "name": "Print All Permutations of a String",
+      "href": "/problems/amazon-print-all-permutations-of-a-string-comb-0416?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive"
+    },
+    {
+      "name": "Smallest Sum That Cannot Be Formed",
+      "href": "/problems/salesforce-smallest-positive-not-representable-by-subset-sum-comb-0766?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive"
+    },
+    {
+      "name": "Maximum Bipartite Matching",
+      "href": "/problems/maximum-bipartite-matching?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive"
+    },
+    {
+      "name": "Signal Grid",
+      "href": "/problems/p26-a14-signal-grid?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive"
+    },
+    {
+      "name": "sll26-12-next-taller-peak-on-the-trail",
+      "href": "/problems/sll26-12-next-taller-peak-on-the-trail?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive"
+    },
+    {
+      "name": "sll26-11-share-the-queue-among-k-counters",
+      "href": "/problems/sll26-11-share-the-queue-among-k-counters?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive"
+    },
+    {
+      "name": "sll26-15-flip-the-even-platoons",
+      "href": "/problems/sll26-15-flip-the-even-platoons?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive"
+    },
+    {
+      "name": "Course Schedule",
+      "href": "/problems/course-schedule?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive"
+    },
+    {
+      "name": "Exact Change",
+      "href": "/problems/p26-i15-exact-change?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive"
+    },
+    {
+      "name": "Activity Selection",
+      "href": "/problems/activity-selection?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive"
+    },
+    {
+      "name": "Minimum Spanning Tree (Kruskal)",
+      "href": "/problems/minimum-spanning-tree-kruskal?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive"
+    },
+    {
+      "name": "Catalogue Reconciliation",
+      "href": "/problems/p26-a08-catalogue-reconciliation?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive"
+    },
+    {
+      "name": "Most Profitable Pipeline Route",
+      "href": "/problems/ds26-20-most-profitable-pipeline-route?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive"
     }
   ],
   "solveLinks": [
@@ -451,6 +503,19 @@
     "/problems/mst-edge-count-kruskal?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
     "/problems/google-inequality-satisfiability-by-directed-graph-comb-0464?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
     "/problems/p26-e05-fibre-route-latency?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
-    "/problems/p26-e09-lucky-serial-audit?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive"
+    "/problems/p26-e09-lucky-serial-audit?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+    "/problems/amazon-print-all-permutations-of-a-string-comb-0416?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+    "/problems/salesforce-smallest-positive-not-representable-by-subset-sum-comb-0766?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+    "/problems/maximum-bipartite-matching?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+    "/problems/p26-a14-signal-grid?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+    "/problems/sll26-12-next-taller-peak-on-the-trail?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+    "/problems/sll26-11-share-the-queue-among-k-counters?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+    "/problems/sll26-15-flip-the-even-platoons?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+    "/problems/course-schedule?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+    "/problems/p26-i15-exact-change?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+    "/problems/activity-selection?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+    "/problems/minimum-spanning-tree-kruskal?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+    "/problems/p26-a08-catalogue-reconciliation?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive",
+    "/problems/ds26-20-most-profitable-pipeline-route?courseId=cmukqulxo07b92iuftcmscwzy&returnTo=%2Fcourses%2Fcompetitive-coding%2Fcompetitive"
   ]
 }

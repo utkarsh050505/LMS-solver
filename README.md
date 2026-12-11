@@ -2,7 +2,7 @@
 
 ### Built by Utkarsh
 
-An automated solver that solves, tests, and submits all **90 problems** on the BMSCE LMS Competitive Coding course (`https://lms.bmsce.in`).
+An automated solver that solves, tests, and submits all **103 problems** on the BMSCE LMS Competitive Coding course (`https://lms.bmsce.in`).
 
 ---
 
@@ -46,7 +46,7 @@ If you normally open the LMS with **Sign in with Google**, use the command line 
 npm run solve:google
 ```
 
-The first time, a browser opens — click **Sign in with Google** and finish logging in. On later runs it reuses that saved login automatically (no browser), and either way it then submits all 90 problems. Nothing about your Google account is asked for, seen, or saved — only the LMS session the login produces, so your Google password stays with Google.
+The first time, a browser opens — click **Sign in with Google** and finish logging in. On later runs it reuses that saved login automatically (no browser), and either way it then submits all 103 problems. Nothing about your Google account is asked for, seen, or saved — only the LMS session the login produces, so your Google password stays with Google.
 
 Extra commands if you want them:
 - `npm run login:google` — just log in ahead of time (saves the session, solves nothing).
